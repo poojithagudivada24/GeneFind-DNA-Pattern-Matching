@@ -1,0 +1,418 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1220;
+    color: #e5eaf3;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #111c2e;
+    border-bottom: 1px solid #26354a;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #53dfc0;
+}
+
+nav a {
+    color: #c4cede;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    color: #53dfc0;
+}
+
+.status {
+    color: #53dfc0;
+    font-size: 13px;
+}
+
+.container {
+    width: 86%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 10px 45px;
+}
+
+.tagline {
+    color: #53dfc0;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #53dfc0;
+}
+
+.hero p:last-child {
+    color: #aab7c9;
+    line-height: 1.7;
+}
+
+.input-card,
+.result-card,
+.chart-card,
+.about-card {
+    background: #142136;
+    border: 1px solid #293b53;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.input-card h2,
+.about-card h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #9eacc0;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 9px;
+    font-weight: 600;
+}
+
+textarea,
+input {
+    width: 100%;
+    background: #0b1628;
+    color: white;
+    border: 1px solid #344860;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+    border-color: #53dfc0;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    background: #32c7a8;
+    color: #071b1b;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #53dfc0;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+button.secondary {
+    background: #293b53;
+    color: white;
+}
+
+.hint {
+    color: #8c9db3;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+#message {
+    margin-top: 15px;
+    color: #53dfc0;
+}
+
+.results-section {
+    padding-top: 35px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading p {
+    color: #9eacc0;
+    margin-top: 8px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #142136;
+    border: 1px solid #293b53;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.stat-card p {
+    color: #9eacc0;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #53dfc0;
+    margin-top: 13px;
+    font-size: 30px;
+}
+
+.algorithm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.result-card h3 {
+    color: #53dfc0;
+    margin-bottom: 10px;
+}
+
+.result-card p {
+    color: #aab7c9;
+    margin-bottom: 20px;
+}
+
+.result-card h4 {
+    margin: 20px 0 10px;
+}
+
+.lps-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lps-item {
+    background: #203d50;
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: #53dfc0;
+}
+
+.positions {
+    color: #53dfc0;
+    line-height: 2;
+}
+
+.chart-card {
+    margin-top: 25px;
+}
+
+.chart-card h3 {
+    margin-bottom: 20px;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+
+.about-card p {
+    color: #aab7c9;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8797ac;
+    border-top: 1px solid #26354a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .algorithm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 92%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 13px;
+    }
+
+    .button-group {
+        flex-wrap: wrap;
+    }
+}
+
+.sequence-card {
+    background: #142136;
+    border: 1px solid #293b53;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.sequence-card h3 {
+    color: #53dfc0;
+    margin-bottom: 8px;
+}
+
+.sequence-card p {
+    color: #9eacc0;
+    margin-bottom: 18px;
+}
+
+.sequence-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.base {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 29px;
+    height: 35px;
+    border-radius: 5px;
+    background: #263850;
+    color: #e5eaf3;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.base.match-base {
+    background: #32c7a8;
+    color: #071b1b;
+    outline: 2px solid #53dfc0;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+    color: #aab7c9;
+    font-size: 12px;
+}
+
+.legend-match,
+.legend-normal {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-match {
+    background: #32c7a8;
+}
+
+.legend-normal {
+    background: #263850;
+}
+
+.benchmark-section {
+    padding-top: 35px;
+    margin-bottom: 35px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+    padding: 15px;
+    border-bottom: 1px solid #293b53;
+}
+
+.benchmark-table th {
+    color: #53dfc0;
+    background: #0b1628;
+}
+
+.benchmark-table td {
+    color: #e5eaf3;
+}
+
+.benchmark-table tr:hover {
+    background: #20334a;
+}

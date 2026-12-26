@@ -1,0 +1,37 @@
+
+GENEFIND - SAMPLE DNA TEST DATASET
+
+TEST 1: Basic Pattern
+Sequence: ATCGATCGATCGTACGATCG
+Pattern: TACG
+Expected Matches: 1
+Expected Positions (1-based): 13
+
+TEST 2: Overlapping Pattern
+Sequence: AAAAAA
+Pattern: AAA
+Expected Matches: 4
+Expected Positions (1-based): 1, 2, 3, 4
+
+TEST 3: No Match
+Sequence: ATCGATCG
+Pattern: GGG
+Expected Matches: 0
+
+TEST 4: Pattern Equals Sequence
+Sequence: ATGC
+Pattern: ATGC
+Expected Matches: 1
+Expected Positions (1-based): 1
+
+TEST 5: Multiple Matches
+Sequence: GATTACAGATTACA
+Pattern: GAT
+Expected Matches: 2
+Expected Positions (1-based): 1, 8
+
+TEST 6: Pattern at End
+Sequence: ATCGTACG
+Pattern: TACG
+Expected Matches: 1
+Expected Positions (1-based): 5

@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeneFind | DNA Pattern Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">🧬 GeneFind</div>
+        <nav>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#results">Results</a>
+            <a href="#benchmark">Benchmark</a>
+            <a href="#about">About</a>
+        </nav>
+        <span class="status">● System Ready</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="tagline">BIOINFORMATICS • STRING MATCHING</p>
+            <h1>DNA Sequence <span>Analyzer</span></h1>
+            <p>
+                Discover DNA pattern occurrences using two powerful
+                string matching algorithms.
+            </p>
+        </section>
+
+        <section class="input-card" id="analyzer">
+
+            <h2>Sequence Analysis</h2>
+            <p class="subtitle">Enter your DNA sequence and target pattern.</p>
+
+            <label for="sequence">DNA Sequence</label>
+            <textarea id="sequence" placeholder="Example: ATCGATCGATCGTACGATCG"></textarea>
+
+            <label for="pattern">DNA Pattern</label>
+            <input type="text" id="pattern" placeholder="Example: TACG">
+
+            <div class="button-group">
+                <button id="analyzeBtn" onclick="analyzeDNA()">
+                    Analyze DNA →
+                </button>
+                <button class="secondary" onclick="clearResults()">
+                    Clear
+                </button>
+            </div>
+
+            <p class="hint">Allowed DNA characters: A, T, G and C</p>
+
+            <p id="message"></p>
+
+        </section>
+
+        <section id="results" class="results-section">
+
+            <div class="section-heading">
+                <h2>Analysis Results</h2>
+                <p>Algorithm performance and matching information</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Matches</p>
+                    <h2 id="totalMatches">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>KMP Comparisons</p>
+                    <h2 id="kmpComparisons">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Brute Force Comparisons</p>
+                    <h2 id="bruteComparisons">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>DNA Sequence Length</p>
+                    <h2 id="sequenceLength">--</h2>
+                </div>
+
+            </div>
+
+<div class="sequence-card">
+    <h3>DNA Sequence Visualization</h3>
+    <p>Highlighted regions indicate pattern matches.</p>
+    <div id="sequenceDisplay" class="sequence-display">
+        Run an analysis to visualize matches.
+    </div>
+    <div class="legend">
+        <span class="legend-match"></span> Matched nucleotide
+        <span class="legend-normal"></span> Unmatched nucleotide
+    </div>
+</div>
+
+
+            <div class="algorithm-grid">
+
+                <div class="result-card">
+                    <h3>⚡ KMP Algorithm</h3>
+                    <p>Knuth-Morris-Pratt String Matching</p>
+
+                    <h4>LPS Array</h4>
+                    <div id="lpsArray" class="lps-container">--</div>
+
+                    <h4>Matching Positions</h4>
+                    <div id="kmpPositions">--</div>
+
+                    <p>Character Comparisons:
+                        <strong id="kmpCount">--</strong>
+                    </p>
+                </div>
+
+                <div class="result-card">
+                    <h3>🔍 Brute Force Algorithm</h3>
+                    <p>Naive String Matching</p>
+
+                    <h4>Matching Positions</h4>
+                    <div id="brutePositions">--</div>
+
+                    <p>Character Comparisons:
+                        <strong id="bruteCount">--</strong>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="chart-card">
+                <h3>Algorithm Comparison</h3>
+                <canvas id="comparisonChart"></canvas>
+            </div>
+
+        </section>
+        <!-- Performance Benchmark Section -->
+<section class="benchmark-section" id="benchmark">
+
+    <div class="section-heading">
+        <h2>Performance Benchmark</h2>
+        <p>Experimental comparison using different DNA sequence lengths.</p>
+    </div>
+
+    <div class="chart-card">
+        <h3>Character Comparisons vs Sequence Length</h3>
+        <canvas id="benchmarkChart"></canvas>
+    </div>
+
+    <div class="input-card">
+        <h3>Experimental Results</h3>
+
+        <div class="table-wrapper">
+            <table class="benchmark-table">
+                <thead>
+                    <tr>
+                        <th>Sequence Length</th>
+                        <th>KMP Comparisons</th>
+                        <th>Brute Force Comparisons</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>1,000</td><td>1,000</td><td>47,550</td></tr>
+                    <tr><td>3,000</td><td>3,000</td><td>147,550</td></tr>
+                    <tr><td>5,000</td><td>5,000</td><td>247,550</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="hint">
+            Pattern length: 50 nucleotides. DNA sequence: repeated A.
+            Results obtained from the benchmark program.
+        </p>
+    </div>
+
+</section>
+
+        <section class="about-card" id="about">
+            <h2>About GeneFind</h2>
+            <p>
+                GeneFind demonstrates DNA sequence pattern detection
+                using the Knuth-Morris-Pratt and Brute Force algorithms.
+                It compares their matching results and character
+                comparison counts to illustrate algorithm efficiency.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GeneFind | DNA Pattern Detection Using KMP</p>
+        <p>Academic DAA Project • 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
